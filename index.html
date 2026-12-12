@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MAGTAN Employee Hub — Mobile App UI/UX Design</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="studio-app">
+    <!-- Top Design Studio Toolbar -->
+    <header class="studio-header">
+      <div class="brand-lockup">
+        <div class="brand-mark" aria-hidden="true">M</div>
+        <div class="brand-text">
+          <div class="brand-title">MAGTAN Employee Hub</div>
+          <div class="brand-subtitle">Mobile UI/UX Prototype • IT &amp; Education</div>
+        </div>
+      </div>
+
+      <div class="toolbar-center">
+        <div class="segmented-control" role="tablist" aria-label="View mode">
+          <button class="seg-btn active" data-view="prototype" role="tab" aria-selected="true">
+            <span class="icon">📱</span> Interactive Phone
+          </button>
+          <button class="seg-btn" data-view="board" role="tab" aria-selected="false">
+            <span class="icon">⊞</span> All Screens (11)
+          </button>
+        </div>
+      </div>
+
+      <div class="toolbar-right">
+        <div class="role-switcher" title="Switch between Admin Portal and Employee Portal">
+          <label for="roleSelect" class="sr-only">Active portal</label>
+          <span class="role-label">Portal:</span>
+          <select id="roleSelect" aria-label="Active portal">
+            <option value="login">Login Screen</option>
+            <option value="admin">Admin Portal</option>
+            <option value="employee">Employee Portal</option>
+          </select>
+        </div>
+
+        <button class="studio-btn ghost" id="designSystemBtn" type="button">
+          Design System
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Workspace -->
+    <main class="studio-main">
+      <!-- Left Sidebar: Screen Navigator -->
+      <aside class="studio-sidebar" id="screenSidebar" aria-label="Screen navigation">
+        <div class="sidebar-section">
+          <div class="sidebar-heading">Department Context</div>
+          <div class="dept-pills" id="deptFilter">
+            <button class="dept-pill active" data-dept="all" type="button">All</button>
+            <button class="dept-pill" data-dept="IT" type="button">MAGTAN IT</button>
+            <button class="dept-pill" data-dept="Education" type="button">Education</button>
+          </div>
+        </div>
+
+        <div class="sidebar-section">
+          <div class="sidebar-heading">App Screens</div>
+          <nav class="screen-nav" id="screenNav"></nav>
+        </div>
+
+        <div class="sidebar-section sidebar-note">
+          <div class="note-card">
+            <div class="note-title">Phase 1 Scope Note</div>
+            <p>
+              Core release covers <strong>Login</strong>, <strong>Dashboard</strong>,
+              <strong>Employees</strong>, <strong>Attendance</strong> &amp; <strong>Tasks</strong>.
+              Salary and Courses are ready as Phase 2 modules.
+            </p>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Prototype Stage -->
+      <section class="stage-view active" id="prototypeView" aria-label="Interactive mobile prototype">
+        <div class="stage-meta">
+          <div class="stage-screen-title" id="stageScreenTitle">Dashboard</div>
+          <div class="stage-screen-desc" id="stageScreenDesc">
+            Unified KPI snapshot across MAGTAN IT and MAGTAN Education.
+          </div>
+          <div class="stage-badges" id="stageBadges"></div>
+        </div>
+
+        <div class="phone-wrapper">
+          <div class="phone-frame" role="region" aria-label="Mobile device preview">
+            <div class="phone-notch" aria-hidden="true">
+              <div class="phone-camera"></div>
+            </div>
+
+            <!-- Status Bar -->
+            <div class="phone-statusbar">
+              <span class="status-time">9:41</span>
+              <div class="status-icons" aria-hidden="true">
+                <span class="sig">▂▄▆█</span>
+                <span class="wifi">Wi-Fi</span>
+                <span class="bat">94%</span>
+              </div>
+            </div>
+
+            <!-- Active Screen Content -->
+            <div class="phone-screen" id="phoneScreen"></div>
+
+            <!-- Bottom Navigation (hidden on Login) -->
+            <nav class="phone-bottom-nav" id="phoneBottomNav" aria-label="Mobile navigation"></nav>
+
+            <!-- Bottom Sheet / Modal inside Phone -->
+            <div class="phone-sheet-backdrop" id="phoneSheetBackdrop"></div>
+            <div class="phone-sheet" id="phoneSheet" role="dialog" aria-modal="true" aria-hidden="true">
+              <div class="sheet-handle"></div>
+              <div class="sheet-header">
+                <h3 id="phoneSheetTitle">Details</h3>
+                <button class="sheet-close" id="phoneSheetClose" type="button" aria-label="Close">×</button>
+              </div>
+              <div class="sheet-body" id="phoneSheetBody"></div>
+            </div>
+
+            <!-- In-Phone Toast -->
+            <div class="phone-toast" id="phoneToast" role="status" aria-live="polite"></div>
+
+            <div class="phone-home-indicator" aria-hidden="true"></div>
+          </div>
+        </div>
+
+        <!-- Right Quick Spec Panel -->
+        <aside class="spec-panel" id="specPanel" aria-label="Screen specifications">
+          <div class="spec-card">
+            <div class="spec-heading">Screen Specification</div>
+            <div id="specContent"></div>
+          </div>
+        </aside>
+      </section>
+
+      <!-- All Screens Overview Board (Figma-style) -->
+      <section class="board-view" id="boardView" aria-label="All mobile screens overview">
+        <div class="board-header">
+          <div>
+            <h2>Complete Screen Architecture</h2>
+            <p>Click any screen card to open and interact with it inside the mobile simulator.</p>
+          </div>
+          <div class="board-legend">
+            <span class="badge-pill core">MVP / Phase 1</span>
+            <span class="badge-pill next">Phase 2 Expansion</span>
+          </div>
+        </div>
+        <div class="screens-grid" id="screensGrid"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Design System Modal -->
+  <div class="studio-modal-backdrop" id="dsModalBackdrop">
+    <div class="studio-modal" role="dialog" aria-modal="true" aria-labelledby="dsModalTitle">
+      <div class="studio-modal-header">
+        <div>
+          <h2 id="dsModalTitle">MAGTAN Design System &amp; Role Matrix</h2>
+          <p>Visual tokens and access rules derived from the MAGTAN Employee Hub proposal.</p>
+        </div>
+        <button class="modal-close-btn" id="dsModalClose" type="button" aria-label="Close">×</button>
+      </div>
+      <div class="studio-modal-body" id="dsModalBody"></div>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
